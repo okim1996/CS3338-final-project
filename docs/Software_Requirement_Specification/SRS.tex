@@ -1,0 +1,129 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setcounter{tocdepth}{1}
+\renewcommand{\labelitemi}{\(\bullet\)}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  \vspace*{\fill}
+  {\Large California State University, Los Angeles\par}
+  \vspace{0.4in}
+  {\huge\bfseries Software Requirements Specification\par}
+  \vspace{0.17in}
+  {\LARGE Want2Remember-Inspired Web App\par}
+  \vspace{0.45in}
+  {\large CS3338 Software Engineering Tools\par}
+  {\large Final Project Design Proposal\par}
+  \vspace{0.3in}
+  {Version 1.0 \enspace\(\bullet\)\enspace Snapshot 4 Requirements\par}
+  \vspace*{\fill}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\tableofcontents
+
+\section*{Version History}
+\addcontentsline{toc}{section}{Version History}
+
+This specification records the requirements added or refined at each of the four planned class snapshots.
+
+\begin{tabularx}{\textwidth}{@{}llY@{}}
+\toprule
+\textbf{Version} & \textbf{Snapshot} & \textbf{Requirements revision} \\
+\midrule
+0.1 & 1 --- Start & Defined browser sign-in, the dashboard, and basic memory entry creation and viewing (UI-01 to UI-03, SI-01 and SI-02). \\
+0.2 & 2 --- Checkpoint 1 & Added reusable templates (UI-04) and their storage (SI-02). \\
+0.3 & 3 --- Checkpoint 2 & Added read-only caregiver sharing and revocation (UI-05 and UI-06). Expanded storage and access rules (SI-02 and SI-03). \\
+1.0 & 4 --- Due date & Specified empty states, validation, and error feedback (UI-07). Recorded future work. \\
+\bottomrule
+\end{tabularx}
+
+\section{Introduction}
+
+\subsection{Purpose and intended audience}
+
+This SRS defines the expected behavior of a simplified web app inspired by We2Link's Want2Remember project. It is for the CS3338 project team, instructor, and fictional stakeholders reviewing the proposal. The requirement IDs give the team a way to reference individual behaviors in Jira and TestRail.
+
+\subsection{System overview and scope}
+
+The app gives people with memory difficulties a larger browser interface for recording and finding everyday information, such as appointments and to-do items. A user can record memories, save reusable templates, and choose which entries to share with a caregiver. The caregiver uses a separate account to view shared entries. Native mobile apps, mobile synchronization, and medication tracking are candidates for future work.
+
+\clearpage
+\section{External Interface Requirements}
+
+\subsection{User interface}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+\textbf{ID} & \textbf{Requirement} \\
+\midrule
+UI-01 & The app shall let a user sign in with an existing account in a desktop browser. Successful sign-in shall open the dashboard. \\
+\addlinespace
+UI-02 & The dashboard shall list the signed-in user's own memory entries and provide links to \emph{New Memory}, \emph{Templates}, and \emph{Shared with Me}. \\
+\addlinespace
+UI-03 & The app shall let the owner create a memory with a title and note, open it from the dashboard, and edit it from its detail screen. \\
+\addlinespace
+UI-04 & The app shall let the user save a named template with labeled text fields and select it while creating a memory. The form shall display the template's fields in their saved order. \\
+\addlinespace
+UI-05 & The app shall let an owner grant read-only access to an individual memory by selecting an existing caregiver account. The owner shall also be able to revoke the grant from the memory's detail screen. \\
+\addlinespace
+UI-06 & The \emph{Shared with Me} screen shall list memories currently shared with the signed-in account. The caregiver shall be able to open each entry for reading. \\
+\addlinespace
+UI-07 & The app shall use large, readable text and clearly labeled controls. An empty dashboard shall offer a \emph{New Memory} action. A missing title or failed save shall display an explanation and preserve the user's form input. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Software interfaces}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+\textbf{ID} & \textbf{Requirement} \\
+\midrule
+SI-01 & The app shall use Firebase Authentication to sign users in and identify the account associated with each request for stored data. \\
+\addlinespace
+SI-02 & The app shall read and write memory entries, template definitions, and share grants through Cloud Firestore. A memory created from a template shall retain its saved field labels and values when the template changes. \\
+\addlinespace
+SI-03 & Cloud Firestore access rules shall deny access to unsigned users and restrict changes to each record to its owner. A caregiver shall be able to read a memory only with an active grant for that account and entry. After revocation, the service shall deny subsequent reads through that grant. \\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\section{Legal and Ethical Considerations}
+
+\subsection{Privacy and data storage}
+
+A memory entry can contain personal information about appointments, routines, or other people. The proposed app shall store the information needed for this scope in Cloud Firestore: account IDs, entry content, template definitions, and sharing permissions. Firebase Authentication handles sign-in. The memory, template, and sharing records shall exclude passwords.
+
+For the class project, the team shall use fictional accounts and example entries in screenshots, Jira issues, TestRail records, and the recorded presentation.
+
+\subsection{Consent and caregiver access}
+
+Sharing can help a caregiver support someone's daily routine while exposing private details. The app shall keep memories private by default and require the owner to choose both the entry and the recipient. The owner shall be able to review who has access from the entry's detail screen and revoke access at any time. Caregiver access is read-only to preserve the owner's control over the entry.
+
+\section*{Glossary}
+\addcontentsline{toc}{section}{Glossary}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+\textbf{Acronym} & \textbf{Meaning} \\
+\midrule
+ID & Identifier \\
+SI & Software interface (requirement ID prefix) \\
+SRS & Software Requirements Specification \\
+UI & User interface (requirement ID prefix) \\
+\bottomrule
+\end{tabularx}
+
+\end{document}

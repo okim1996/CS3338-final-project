@@ -1,0 +1,29 @@
+# Want2Remember class proposal
+# Frontend build dependencies use npm: react, react-dom, and firebase.
+# Firebase Authentication and Cloud Firestore are managed services.
+
+services:
+  frontend:
+    image: nginx:alpine
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - "./dist:/usr/share/nginx/html:ro"
+
+  backend:
+    # Proposed Express API for server-side validation of memory and template forms.
+    # The app uses PORT and allows browser requests from FRONTEND_ORIGIN.
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npm start"
+    environment:
+      PORT: "3000"
+      FRONTEND_ORIGIN: "http://localhost:8080"
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - "./backend:/app"
+      - "backend_node_modules:/app/node_modules"
+
+volumes:
+  backend_node_modules:

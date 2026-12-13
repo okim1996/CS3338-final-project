@@ -1,0 +1,56 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[hmargin=0.85in,vmargin=0.7in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\labelitemi}{\(\bullet\)}
+
+\begin{document}
+
+{\LARGE\bfseries Want2Remember-Inspired Web App\par}
+{\large README and User Manual\par}
+CS3338 Software Engineering Tools \enspace\textbar\enspace Team 1
+
+\section*{Purpose}
+
+Inspired by We2Link's Want2Remember project, this proposed web app gives people with memory difficulties a larger screen for recording and finding everyday information, such as appointments and to-do items. Reusable templates reduce repeated typing. Read-only sharing lets a caregiver see selected entries while the user controls what they share.
+
+\section*{Project Objectives}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+\textbf{Snapshot} & \textbf{Objective} \\
+\midrule
+1 --- Start & Plan a desktop browser dashboard with sign-in and basic memory entry creation and viewing. Document how Firebase would support sign-in and data storage. \\
+\addlinespace
+2 --- Checkpoint 1 & Design a template creator so users can save labeled text fields and reuse them when recording a memory. \\
+\addlinespace
+3 --- Checkpoint 2 & Design read-only caregiver access to individual memories, including how an owner grants and revokes access. \\
+\addlinespace
+4 --- Due date & Review the proposed workflow, refine empty states and save error messages, and document future work such as mobile sync and medication tracking. \\
+\bottomrule
+\end{tabularx}
+
+\section*{Project Access}
+
+\begin{itemize}
+  \item \textbf{Jira.} Open the \href{https://calstatela-cs-3338-team-1.atlassian.net/jira/software/projects/FINAL/boards/106}{Team 1 FINAL project board} for sprint tasks, assignments, and planned bugs. Sign in with an account that has board access if prompted.
+  \item \textbf{GitHub.} In the repository containing this README, select \emph{Code} and then \emph{Download ZIP} to get the project files. Start with the Software Requirements Specification and Software Design Document for the requirements and design. Compile the \texttt{.tex} files in a LaTeX editor to read them as PDFs.
+  \item \textbf{Availability.} This CS3338 submission is a design proposal. The steps below describe how the app would work.
+\end{itemize}
+
+\section*{Quick Start for the Proposed App}
+
+\begin{enumerate}
+  \item \textbf{Record a memory.} Sign in, choose \emph{New Memory}, enter a title and note, and select \emph{Save}. Open the saved entry from the dashboard.
+  \item \textbf{Reuse a template.} Open \emph{Templates}, save a named set of text fields, and select the template the next time you create a memory.
+  \item \textbf{Share an entry.} Open an entry you own, select \emph{Share}, and choose a caregiver account. The caregiver opens it from \emph{Shared with Me}. You can revoke access from the entry's detail screen.
+\end{enumerate}
+
+\end{document}

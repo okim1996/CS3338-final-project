@@ -1,0 +1,149 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setcounter{tocdepth}{1}
+\renewcommand{\labelitemi}{\(\bullet\)}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  \vspace*{\fill}
+  {\Large California State University, Los Angeles\par}
+  \vspace{0.4in}
+  {\huge\bfseries Software Design Document\par}
+  \vspace{0.17in}
+  {\LARGE Want2Remember-Inspired Web App\par}
+  \vspace{0.45in}
+  {\large CS3338 Software Engineering Tools\par}
+  {\large Final Project Design Proposal\par}
+  \vspace{0.3in}
+  {Version 1.0 \enspace\(\bullet\)\enspace Snapshot 4 Design\par}
+  \vspace*{\fill}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\tableofcontents
+
+\section*{Version History}
+\addcontentsline{toc}{section}{Version History}
+
+The versions below describe how the proposed design evolves across the four class snapshots.
+
+\begin{tabularx}{\textwidth}{@{}llY@{}}
+\toprule
+\textbf{Version} & \textbf{Snapshot} & \textbf{Design revision} \\
+\midrule
+0.1 & 1 --- Start & Defined the browser app, sign-in, and a dashboard for creating and viewing memory entries. \\
+0.2 & 2 --- Checkpoint 1 & Added a template page for saving reusable sets of text fields. Updated the memory form and data model. \\
+0.3 & 3 --- Checkpoint 2 & Added read-only caregiver sharing for selected entries. Updated the site map, workflow, and access rules. \\
+1.0 & 4 --- Due date & Refined form validation, empty states, and error messages. Documented future work. \\
+\bottomrule
+\end{tabularx}
+
+\section{Introduction}
+
+\subsection{Purpose and intended audience}
+
+This document describes a simplified web app inspired by We2Link's Want2Remember project. It is intended for the CS3338 project team, instructor, and fictional stakeholders reviewing the proposed design.
+
+\subsection{System overview and scope}
+
+The app gives people with memory difficulties a larger browser interface for recording and finding everyday information, such as appointments and to-do items. Users can save reusable templates and selectively share entries with a caregiver. This document describes the proposed software for the class presentation.
+
+Native mobile apps, web-to-mobile synchronization, and medication tracking are candidates for future work.
+
+\clearpage
+\section{System Architecture}
+
+\subsection{Components}
+
+\begin{tabularx}{\textwidth}{@{}L{1.5in}Y@{}}
+\toprule
+\textbf{Component} & \textbf{Responsibility} \\
+\midrule
+React web app & Runs in the browser and presents the dashboard, forms, templates, and caregiver view. \\
+Firebase Authentication & Signs users in and supplies the account identity used to check access to records. \\
+Cloud Firestore & Stores memory entries, templates, and sharing permissions. Access rules enforce ownership and read-only caregiver access. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Site breakdown}
+
+\begin{tabularx}{\textwidth}{@{}L{1.5in}Y@{}}
+\toprule
+\textbf{Screen} & \textbf{Purpose} \\
+\midrule
+Sign In & Opens the app for a signed-in account. \\
+Dashboard & Lists the user's own memories and links to the memory form, templates, and shared entries. \\
+Memory Form and Detail & Creates and displays a memory. The owner can edit it or manage who can view it. \\
+Templates & Saves reusable sets of labeled text fields that the owner can select when creating a memory. \\
+Shared with Me & Lists entries that other users have shared with the signed-in account as a caregiver. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Workflow and data access}
+
+\begin{enumerate}
+  \item A user signs in through the browser. Firebase Authentication identifies the account, and the dashboard loads that user's memory entries from Firestore.
+  \item The user opens the memory form and either enters a title and note or selects a template and fills in its fields. On save, Firestore stores the values with the user's account ID.
+  \item To share an entry, the owner selects it and grants access to an existing caregiver account. Firestore records which account may read that entry. The caregiver signs in separately and opens it under \emph{Shared with Me}.
+  \item The owner can revoke access from the entry's detail screen. Once the grant is removed, subsequent reads of that entry by the caregiver are denied.
+\end{enumerate}
+
+\clearpage
+\section{User Interface}
+
+\subsection{Using the app}
+
+\begin{itemize}
+  \item \textbf{Record a memory.} Select \emph{New Memory}, enter a title and note, then select \emph{Save}. Open the saved entry from the dashboard.
+  \item \textbf{Reuse a template.} From \emph{Templates}, create a named template with labeled text fields, such as \emph{Location} and \emph{What to bring}. Select it the next time you record a similar memory.
+  \item \textbf{Share a memory.} Open the entry, choose \emph{Share}, and select the caregiver account. The caregiver can read the entry. Editing and sharing controls are available to the owner.
+\end{itemize}
+
+The desktop layout uses large text, clearly labeled buttons, and short forms. The dashboard shows a \emph{New Memory} action when it is empty. If the title is missing or a save fails, the app displays a message and preserves the user's input.
+
+\subsection{Database records behind the screens}
+
+\begin{tabularx}{\textwidth}{@{}L{1.2in}YY@{}}
+\toprule
+\textbf{Record} & \textbf{Stored information} & \textbf{Access} \\
+\midrule
+Memory & Owner account ID, title, note, and completed template fields when used. & The owner manages the entry. A caregiver with an active grant can read it. \\
+Template & Owner account ID, template name, and ordered field labels. & The owner manages and uses the template. Saved memories keep their own field labels and values. \\
+Share grant & Memory ID, owner account ID, and caregiver account ID. & The memory owner grants or revokes access. The named caregiver can read the grant to find the shared entry. \\
+\bottomrule
+\end{tabularx}
+
+\section*{Glossary}
+\addcontentsline{toc}{section}{Glossary}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+\textbf{Acronym} & \textbf{Meaning} \\
+\midrule
+ID & Identifier \\
+SDD & Software Design Document \\
+\bottomrule
+\end{tabularx}
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+\begin{itemize}
+  \item We2Link, \emph{Want2Remember App and Web}, senior design presentation supplied with the assignment context. Project site \url{https://www.want2remember.com/}.
+  \item CS3338 final project breakdown, submission overview, and presentation rubric supplied with the assignment.
+\end{itemize}
+
+\end{document}

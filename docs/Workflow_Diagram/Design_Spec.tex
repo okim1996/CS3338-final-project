@@ -1,0 +1,163 @@
+\documentclass[12pt, letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={Want2Remember - Design Specification},
+}
+
+\title{\textbf{Design Specification} \\ \large Want2Remember Web \& Mobile Platform}
+\author{
+    \textbf{CSULA Senior Design} \\
+    Andrew Rodriguez, Brandon Salas, Milton Torres, Oscar Kim, Steven Nguyen \\
+    \vspace{0.2cm}
+    \small \textbf{Sponsor:} We2Link
+}
+\date{December 11, 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\newpage
+
+\tableofcontents
+\newpage
+
+\section{Document Version History}
+This table tracks the evolution of the Want2Remember Design Specification across all four project snapshots.
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|l|l|X|}
+\hline
+\textbf{Version} & \textbf{Snapshot} & \textbf{Date} & \textbf{Summary of Changes} \\
+\hline
+1.0 & Snapshot 1 (Start) & Month 1 & Initial baseline breakdown of legacy Mobile/Web pages, core Firebase/GCP tools, and refactoring targets based on 2025 beta feedback. \\
+\hline
+1.1 & Snapshot 2 (Checkpoint 1) & Month 3 & Added full UI/component specification for the \textbf{Custom Template Creator} web canvas and real-time mobile template renderer. \\
+\hline
+1.2 & Snapshot 3 (Checkpoint 2) & Month 5 & Added detailed page and component specs for extended \textbf{Caregiver Portal} views, multi-recipient delegation, and escalation alerts. \\
+\hline
+2.0 & Snapshot 4 (Final) & Month 6 & Added workflow specification for the \textbf{Medication Compliance Tool}, final UI accessibility polish, and Future Work items. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Overview \& Design Philosophy}
+The \textbf{Want2Remember} platform bridges mobile daily-living assistance with a large-format desktop web application for individuals with cognitive impairments and their caregivers.
+\begin{itemize}
+    \item \textbf{Dual-Form-Factor Approach:} The mobile client prioritizes high-contrast, low-cognitive-load linear workflows for care recipients, while the web application leverages wide desktop viewports for multi-pane template authoring and caregiver oversight.
+    \item \textbf{Beta Feedback Refactoring:} Decouples legacy 2025 UI components from direct backend queries using a standardized Service/Repository pattern across both platforms.
+\end{itemize}
+
+\section{Web Application Page Breakdown (Large-Format Portal)}
+
+\subsection{Authentication \& Role Routing Page (\texttt{/login}, \texttt{/register})}
+\begin{itemize}
+    \item \textbf{Purpose:} Authenticates users via Firebase Authentication and routes them based on custom role claims (\texttt{Caregiver}, \texttt{Recipient}, or \texttt{Admin}).
+    \item \textbf{Key Components:} Single-card login form, password recovery modal, and role-selection onboarding flow for newly invited secondary caregivers.
+    \item \textbf{Refactoring Note (Snapshot 1):} Replaced legacy unvalidated inputs with strict form validation and clear error messaging.
+\end{itemize}
+
+\subsection{Caregiver Command Dashboard (\texttt{/dashboard}) — \textit{Expanded in Snapshot 3}}
+\begin{itemize}
+    \item \textbf{Purpose:} Provides a high-density desktop overview of all linked care recipients, daily routine progress, and active alerts.
+    \item \textbf{Key Components:}
+    \begin{itemize}
+        \item \textbf{Recipient Switcher Sidebar:} Persistent left navigation rail allowing caregivers to switch between multiple care recipients without page reloads.
+        \item \textbf{Daily Completion Summary Cards:} Visual progress bars displaying completed vs. pending routines and memory prompts.
+        \item \textbf{Escalation Alert Banner:} Real-time notification feed triggered by Cloud Functions when high-priority tasks or medications go unacknowledged.
+        \item \textbf{Caregiver Delegation Modal:} Allows primary caregivers to invite family members or secondary aides with granular read-only or edit permissions.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Custom Template Creator (\texttt{/templates/builder}) — \textit{Added in Snapshot 2}}
+\begin{itemize}
+    \item \textbf{Purpose:} Enables caregivers to build, preview, and publish custom step-by-step routine and memory templates from a desktop browser.
+    \item \textbf{Key Components:}
+    \begin{itemize}
+        \item \textbf{Left Pane (Step Library \& Media Assets):} Reusable step blocks (text prompt, photo card, audio cue, checklist item) and media uploader connected to Firebase Cloud Storage.
+        \item \textbf{Center Pane (Drag-and-Drop Sequence Canvas):} Ordered vertical builder where caregivers arrange steps, set confirmation requirements, and configure reminder schedules.
+        \item \textbf{Right Pane (Live Mobile Preview):} Real-time simulated mobile viewport showing exactly how the template will render on the care recipient's phone.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Large-Format Content Viewer (\texttt{/viewer/:recipientId})}
+\begin{itemize}
+    \item \textbf{Purpose:} Allows care recipients or assisted users on desktop/tablet browsers to view Want2Remember mobile content in an enlarged, accessible layout.
+    \item \textbf{Key Components:} Oversized typography (minimum 20px body text), keyboard-navigable step cards, and one-click audio playback controls.
+\end{itemize}
+
+\section{Mobile Application Screen Breakdown}
+
+\subsection{Recipient Home \& Daily Routine Feed (\texttt{HomeScreen})}
+\begin{itemize}
+    \item \textbf{Purpose:} Displays the recipient's active routines and memory cards for the current time of day with minimal visual clutter.
+    \item \textbf{Key Components:} Large touch-target cards (minimum 48dp height), color-coded time blocks (Morning, Afternoon, Evening), and offline cache indicator.
+\end{itemize}
+
+\subsection{Guided Step-by-Step Execution View (\texttt{TemplateRunnerScreen}) — \textit{Updated in Snapshot 2}}
+\begin{itemize}
+    \item \textbf{Purpose:} Renders serialized JSON templates created in the Web Custom Template Creator one step at a time.
+    \item \textbf{Key Components:} Full-width instructional image/icon, auto-playable voice recording from caregiver, high-contrast ``Done / Next'' button, and local state persistence for offline reliability.
+\end{itemize}
+
+\subsection{Medication Compliance Workflow (\texttt{MedComplianceScreen}) — \textit{Added in Snapshot 4}}
+\begin{itemize}
+    \item \textbf{Purpose:} Guides users with cognitive impairments through safe, verified prescription intake.
+    \item \textbf{Workflow States \& UI Screens:}
+    \begin{enumerate}
+        \item \textbf{Prompt State (\texttt{NOTIFIED}):} Full-screen high-visibility alert with medication name, dosage, and chime.
+        \item \textbf{Verification State (\texttt{IN\_PROGRESS}):} Displays reference photo of the pill/packaging alongside a simple confirmation checkbox (``I have taken 1 tablet with water'').
+        \item \textbf{Confirmation State (\texttt{COMPLETED}):} Positive visual confirmation screen; logs timestamp to Firestore.
+        \item \textbf{Escalation Trigger (\texttt{ESCALATED}):} If unconfirmed after configured retries, automatically triggers a caregiver alert via Cloud Functions.
+    \end{enumerate}
+\end{itemize}
+
+\section{Backend, Cloud \& Engineering Tools Breakdown}
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\textbf{Tool / Service} & \textbf{Category} & \textbf{Role in Project} \\
+\hline
+\textbf{Firebase Auth} & Identity & Manages user sign-in and enforces role-based access control (\texttt{Caregiver} vs. \texttt{Recipient}). \\
+\hline
+\textbf{Cloud Firestore} & Database & Stores user profiles, linked caregiver relationships, versioned template JSON schemas, and medication logs with real-time sync. \\
+\hline
+\textbf{Google Cloud / Firebase Functions} & Serverless Backend & Executes scheduled medication reminders, state-machine timeouts, and caregiver escalation notifications. \\
+\hline
+\textbf{Firebase Cloud Storage} & Media Storage & Hosts caregiver-uploaded instructional images, pill reference photos, and voice recordings. \\
+\hline
+\textbf{GitHub \& GitHub Actions} & Version Control \& CI & Hosts repository, enforces 2-reviewer pull request checks between Mobile and Web pods, and runs automated lint/build checks. \\
+\hline
+\textbf{Jira} & Project Management & Tracks 1-month sprint tasks, Mobile/Web pod assignments, beta feedback refactoring tickets, and bug reports. \\
+\hline
+\textbf{TestRail} & QA & Manages test suites mapped to Jira edge cases and generates run summary reports for Snapshots 2, 3, and 4. \\
+\hline
+\textbf{Docker} & Containerization & Provides a standardized local development environment via \texttt{docker-compose.yml} (Web frontend, Firebase emulator suite, and mock API container). \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Future Work (Snapshot 4 Reflection)}
+Items identified during final project wrap-up for subsequent senior design cohorts:
+\begin{itemize}
+    \item \textbf{Pharmacy \& EHR Integration:} Automated prescription schedule imports via FHIR APIs to reduce manual caregiver data entry.
+    \item \textbf{Smart Pill Dispenser Hardware Sync:} Bluetooth Low Energy (BLE) hooks to verify physical compartment openings alongside mobile confirmation.
+    \item \textbf{Adaptive Reminder Cadence:} Machine-learning-assisted timing adjustments based on historical recipient response windows.
+\end{itemize}
+
+\end{document}

@@ -21,7 +21,7 @@ All assignment files are in the [`docs/` directory](docs/). Open that folder fro
 | Software Requirements Specification | [SRS.tex](docs/Software_Requirement_Specification/SRS.tex) |
 | Software Design Document | [SDD.tex](docs/Software_Design_Document/SDD.tex) |
 | User Manual | [README.tex](docs/User_Manual/README.tex) |
-| Snapshot Objectives | [Start](docs/Snapshot_Objectives/start_objective.md), [Checkpoint 1](docs/Snapshot_Objectives/checkpoint_1.md), [Checkpoint 2](docs/Snapshot_Objectives/checkpoint_2.md), [Final checkpoint](docs/Snapshot_Objectives/final_checkpoint.md), [Explanation](docs/Snapshot_Objectives/explanation.txt) |
+| Snapshot Objectives | [Snapshot_Objectives.tex](docs/Snapshot_Objectives/Snapshot_Objectives.tex) |
 | TestRail Test Cases | [Snapshot 1](docs/TestRail_Documents/snapshot_1_testcases.docx), [Snapshot 2](docs/TestRail_Documents/snapshot_2_testcases.docx), [Snapshot 3](docs/TestRail_Documents/snapshot_3_testcases.docx), [Snapshot 4](docs/TestRail_Documents/snapshot_4_testcases.docx) |
 | Workflow Diagram | [project_workflow_diagram.png](docs/Workflow_Diagram/project_workflow_diagram.png) |
 | Design Spec | [Design_Spec.tex](docs/Workflow_Diagram/Design_Spec.tex) |

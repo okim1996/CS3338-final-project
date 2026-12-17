@@ -1,0 +1,125 @@
+\documentclass[12pt, letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={Want2Remember - Snapshot Objectives},
+}
+
+\title{\textbf{Snapshot Objectives \& Reflections} \\ \large Want2Remember Web \& Mobile Platform Continuation}
+\author{
+    \textbf{CSULA Senior Design} \\
+    Andrew Rodriguez, Brandon Salas, Milton Torres, Oscar Kim, Steven Nguyen \\
+    \vspace{0.2cm}
+    \small \textbf{Sponsor:} We2Link (Michael Malone, Ricardo Marroquin) \quad|\quad \textbf{Advisor:} Dr. Huiping Guo
+}
+\date{December 11, 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\newpage
+
+\tableofcontents
+\newpage
+
+\section{Overview \& Document Purpose}
+This document explains our main goals and what we wrapped up across each snapshot for the \textbf{Want2Remember} web and mobile project. It covers what we planned to do, what we built or updated, new tools we added, testing, and what is left for later over a six month plan.
+
+\subsection{Snapshot Progression Summary}
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|l|l|X|}
+\hline
+\textbf{Snapshot} & \textbf{Phase} & \textbf{Timeline} & \textbf{Main Focus} \\
+\hline
+Snapshot 1 & Start Objective & Month 1 & Set up tools, split up team work, clean up 2025 beta issues, and write first drafts of docs. \\
+\hline
+Snapshot 2 & 1st Checkpoint & Month 3 & Build the custom template maker on web and show templates on the mobile app. \\
+\hline
+Snapshot 3 & 2nd Checkpoint & Month 5 & Add more caregiver tools, share access with other helpers, and send late alerts. \\
+\hline
+Snapshot 4 & Due Date Checkpoint & Month 6 & Add medication reminder steps, clean up screens, finish tests, and list future ideas. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Snapshot 1: Start Objective (Month 1)}
+\subsection{Goals \& Baseline Scope}
+In Snapshot 1, our main goal is to get the project set up, get our five person team familiar with the 2025 Want2Remember code, and plan our first one month sprint.
+
+\begin{itemize}
+    \item \textbf{Setup \& Tools:} Set up the GitHub repo, branch and pull request rules, a local setup with \texttt{docker-compose.yml}, and our first sprint tasks and possible bugs in Jira.
+    \item \textbf{Team Roles:} Split into a web group and a mobile group while everyone helps with cloud tasks:
+    \begin{itemize}
+        \item \textbf{Web Group (Andrew Rodriguez, Brandon Salas, Milton Torres):} Fix up computer browser screens, make layouts fit bigger screens, and work on caregiver pages.
+        \item \textbf{Mobile Group (Oscar Kim, Steven Nguyen):} Fix up phone screens, help the app work offline, and work on step by step screens for users.
+        \item \textbf{Cloud Work (Everyone):} Work with Google Cloud functions, Firebase functions, login/user roles, database rules, and file storage.
+    \end{itemize}
+    \item \textbf{Cleaning Up Old Code:} Look at feedback from 2025 beta testers and separate screen code from direct database calls so the code is easier to maintain.
+    \item \textbf{First Docs \& Diagram:} Write version 1.0 of the SDD, SRS, Design Spec, and user manual (\texttt{README.md}), plus a basic diagram showing how the app works.
+\end{itemize}
+
+\subsection{Base Tools \& Deliverables}
+\begin{itemize}
+    \item \textbf{Starting Stack:} React and TypeScript for web, a mobile app setup, Firebase tools (auth, database, storage), Node.js/TypeScript for cloud functions, and Docker emulators.
+    \item \textbf{Snapshot 1 Items:} GitHub repo setup, \texttt{docker-compose.yml}, first sprint tasks and bug list in Jira, workflow diagram, and starting \texttt{.tex} files.
+\end{itemize}
+
+\section{Snapshot 2: 1st Checkpoint Objective (Month 3)}
+\subsection{Looking Back at Snapshot 1}
+In the first part of the project, we set up the GitHub repo, got Docker running locally, and finished our first sprint cleanup tasks. Login routing and basic data formats were lined up across web and mobile, fixing some navigation and sync problems from the 2025 beta.
+
+\subsection{New Goals \& Features}
+For Snapshot 2, our main goal is to build and check the \textbf{Custom Template Creator} for both web and mobile.
+\begin{itemize}
+    \item \textbf{Web Template Maker:} Build the three part editor page (\texttt{/templates/builder}) where caregivers can put together steps using text, pictures, and voice notes.
+    \item \textbf{Mobile Template View:} Save templates as JSON in Firestore and update \texttt{TemplateRunnerScreen} so the phone app shows new templates right away.
+    \item \textbf{Pictures \& Audio:} Connect Firebase Storage so caregivers can upload images and voice clips and play them safely.
+    \item \textbf{New Libraries Added:} Add drag and drop tools for the step list, audio record/play helpers, and data format checks.
+    \item \textbf{Testing \& Doc Updates:} Run Snapshot 2 tests in TestRail for making templates, offline phone use, and user permissions; save the TestRail summary and update our docs to version 1.1.
+\end{itemize}
+
+\section{Snapshot 3: 2nd Checkpoint Objective (Month 5)}
+\subsection{Looking Back at Snapshot 2}
+We finished the custom template maker, picture and voice clip uploads, and showing templates on the mobile app. TestRail checks for Snapshot 2 showed that template data saved cleanly, audio/images played well on mobile, and users only saw data they were supposed to see.
+
+\subsection{New Goals \& Features}
+For Snapshot 3, our main goal is to add more features to the \textbf{Caregiver Portal} so caregivers can manage multiple people, share access, and get alerts when tasks are missed.
+\begin{itemize}
+    \item \textbf{Caregiver Dashboard:} Update \texttt{/dashboard} with a side menu to switch between people, simple progress cards, and an alert bar for missed items.
+    \item \textbf{Sharing Caregiver Access:} Let a main caregiver invite family members or other helpers with view only or edit access for a person.
+    \item \textbf{Missed Task Alerts:} Use Google Cloud or Firebase functions to watch for unfinished important tasks and send alerts to caregivers.
+    \item \textbf{New Libraries Added:} Add admin role helpers, scheduled cloud task helpers, and push notification tools.
+    \item \textbf{Testing \& Doc Updates:} Run Snapshot 3 tests in TestRail for shared caregiver access and alert timing; update the workflow diagram and bump the docs to version 1.2.
+\end{itemize}
+
+\section{Snapshot 4: Due Date Checkpoint \& Final Reflection (Month 6)}
+\subsection{Looking Back at What We Built}
+Over the six month timeline, we put together a full set of plans and specs connecting the Want2Remember mobile app with a larger computer web app. Main wins include:
+\begin{itemize}
+    \item \textbf{Connected Setup:} Kept web, mobile, Firebase, and cloud functions organized so data stays in sync.
+    \item \textbf{Main Workflows Covered:} Finished specs and tests for the custom template maker, caregiver dashboard, and the \textbf{Medication Compliance Tool} (\texttt{SCHEDULED} $\rightarrow$ \texttt{NOTIFIED} $\rightarrow$ \texttt{IN\_PROGRESS} $\rightarrow$ \texttt{COMPLETED} / \texttt{ESCALATED}).
+    \item \textbf{Easier Screens:} Made text bigger and clearer on desktop browsers and kept phone buttons simple for people with memory or cognitive challenges.
+    \item \textbf{Team Process:} Tracked work in Jira, reviewed pull requests on GitHub, and kept TestRail summaries for Snapshots 2, 3, and 4.
+\end{itemize}
+
+\subsection{Future Work}
+Even though we covered our main goals and extra feature plans by the due date, a few ideas are saved for future teams:
+\begin{itemize}
+    \item \textbf{Pharmacy \& Doctor Record Sync:} Pull medicine schedules automatically from health systems so caregivers do not have to type everything in by hand.
+    \item \textbf{Smart Pill Box Connection:} Connect to smart pill containers over Bluetooth to help confirm when a pill slot is opened.
+    \item \textbf{Smarter Reminder Times:} Adjust reminder times based on when a person usually responds during the day.
+    \item \textbf{Monthly Summary Reports:} Create easy to read monthly reports for caregivers to share with doctors.
+\end{itemize}
+
+\end{document}

@@ -28,3 +28,5 @@ All assignment files are in the [`docs/` directory](docs/). Open that folder fro
 | Docker Compose | [docker-compose.yml](docs/docker-compose.yml) |
 
 The sprint tasks and assignments are on the [Team 1 Jira board](https://calstatela-cs-3338-team-1.atlassian.net/jira/software/projects/FINAL/boards/106).
+
+Here is a link to our video presentation. [Video Presentation On Youtube](https://youtu.be/JRsBd-ETrBk)
